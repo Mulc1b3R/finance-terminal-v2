@@ -8,6 +8,18 @@ drop in the data and go - zero cors - simple txt file reproduction - using Newsq
 
 ![PSICO Finance Terminal](terminal.png)
 
+# PSICO Finance & News Wire Terminal
+
+A streamlined documentation outline for your repository covering the core Python harvester (`news_wire.py`), the HTML outlet directory (`news-providers.html`), and instructions for launching the plain-text teletype terminal.
+
+## 🚀 Quick Start & Files
+- **`news.py` & `news-providers.html`:** Harvester scripts to pull and organize RSS/Atom feeds into plain text.
+- **Terminal Execution:** Run local or self-hosted views via `index.html` and `terminal.js`.
+- **Wire Format:** Simple UTF-8 lines structured with optional category tags (e.g., `[MARKETS]`, `[TECH]`).
+
+---
+
+
 ## ⚡ What's New in v2.0
 - **Direct Plain-Text (`.txt`) Parsing:** Removed `data.json` and `txt2json.html` completely. Drop raw market squawks, news wires, or plain UTF-8 `.txt` dumps straight into `wire.txt` (or load any local `.txt` file off disk) with zero JSON formatting errors.
 - **Live Teletype Ticker-Tape Output:** Headlines print across the green phosphor screen character-by-character with a live cursor block (`█`) and sequential UTC timestamps—just like an old-school Reuters / AP trading desk terminal.
