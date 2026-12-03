@@ -1,0 +1,12 @@
+# PSICO FINANCE TERMINAL // LIVE PLAIN-TEXT WIRE
+# Format: [CATEGORY] Headline text (one entry per line, blank lines and # comments ignored)
+
+[FTSE] FTSE 100 opens firmer in early London trade as energy and industrial majors lead gains.
+[FOREX] GBP/USD holds steady near 1.2740 ahead of Bank of England rate commentary.
+[COMMODITIES] Gold pushes higher on steady central bank accumulation; Brent crude trades flat near $74.20.
+[CRYPTO] Bitcoin consolidates above key technical support on measured spot volume.
+[US MARKETS] S&P 500 futures point to a cautious open ahead of weekly jobless claims data.
+[FIXED INCOME] UK 10-year Gilt yields ease 3 bps in morning session; US 10Y Treasury holds 4.18%.
+[ASIA PACIFIC] Nikkei 225 closes +0.85% as exporters track softer yen; Hang Seng finishes mixed.
+[EARNINGS] Major UK retailers flag resilient winter footfall despite tighter household budgets.
+[BREAKING] Global shipping rates stabilize across key North Atlantic and Pacific freight lanes.

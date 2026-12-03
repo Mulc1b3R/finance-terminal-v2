@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSICO FINANCE TERMINAL // RAW .TXT WIRE</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #040805;
+      color: #33ff66;
+      font-family: 'Courier New', Consolas, monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      text-shadow: 0 0 6px rgba(51, 255, 102, 0.35);
+    }
+    /* Subtle CRT scanlines */
+    body::after {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.28) 3px,
+        rgba(0, 0, 0, 0.28) 4px
+      );
+      z-index: 99;
+    }
+    header {
+      background: #07120a;
+      border-bottom: 1px solid #164a24;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 1.1rem;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+    }
+    .sub {
+      font-size: 0.78rem;
+      color: #1ea845;
+      margin-top: 3px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    button, .file-btn {
+      background: #091c0e;
+      color: #33ff66;
+      border: 1px solid #268c42;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+    button:hover, .file-btn:hover {
+      background: #143d1f;
+      border-color: #33ff66;
+    }
+    button.active {
+      background: #1c592c;
+      color: #ffffff;
+    }
+    input[type="file"] { display: none; }
+    .filter-bar {
+      background: #060f08;
+      border-bottom: 1px solid #123b1d;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+    .filter-input {
+      background: #030704;
+      border: 1px solid #1f6e34;
+      color: #33ff66;
+      font-family: inherit;
+      padding: 5px 10px;
+      width: 260px;
+    }
+    .filter-input::placeholder { color: #196b2f; }
+    main {
+      flex: 1;
+      padding: 18px 20px 50px;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .feed-line {
+      padding: 9px 10px;
+      border-bottom: 1px dashed #0f3318;
+      line-height: 1.5;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .feed-line:hover { background: #07140a; }
+    .ts {
+      color: #1b8a39;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .tag {
+      background: #0d2e16;
+      border: 1px solid #268c42;
+      color: #7dff9e;
+      padding: 1px 6px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .tag.breaking {
+      background: #2e1b05;
+      border-color: #ffb000;
+      color: #ffcc33;
+      text-shadow: 0 0 6px rgba(255, 176, 0, 0.5);
+    }
+    .msg { color: #33ff66; }
+    footer {
+      border-top: 1px solid #123b1d;
+      padding: 10px 20px;
+      font-size: 0.75rem;
+      color: #1b8a39;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">PSICO FINANCE TERMINAL // v2.0 RAW-TXT WIRE</div>
+      <div class="sub">ZERO API KEYS &bull; DIRECT .TXT STREAM &bull; MADE IN YORKSHIRE</div>
+    </div>
+    <div class="controls">
+      <button id="btnStart" class="active" onclick="startWire()">START RETRIEVAL</button>
+      <button id="btnStop" onclick="stopWire()">PAUSE</button>
+      <label class="file-btn" title="Load any local .txt file offline">
+        LOAD LOCAL .TXT
+        <input type="file" id="localTxtInput" accept=".txt,text/plain">
+      </label>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <div id="statusText">STATUS: INITIALIZING WIRE...</div>
+    <div>
+      <input type="search" id="searchBox" class="filter-input" placeholder="FILTER [FTSE / FOREX / CRYPTO]..." oninput="renderFiltered()">
+    </div>
+  </div>
+
+  <main id="terminalScreen"></main>
+
+  <footer>
+    <span>SOURCE: wire.txt (PLAIN UTF-8)</span>
+    <span id="clockDisplay">UTC --:--:--</span>
+  </footer>
+
+  <script src="terminal.js"></script>
+</body>
+</html>
