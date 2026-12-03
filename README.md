@@ -6,7 +6,7 @@ drop in the data and go - zero cors - simple txt file reproduction - using Newsq
 
 **Up-to-the-minute market squawk and financial wire data streamed directly from plain `.txt` files into a classic green-screen CRT teletype terminal—zero API keys, zero JSON converters, and zero bloat.**
 
-![PSICO Finance Terminal](terminal1.png)
+![PSICO Finance Terminal](terminal.png)
 
 ## ⚡ What's New in v2.0
 - **Direct Plain-Text (`.txt`) Parsing:** Removed `data.json` and `txt2json.html` completely. Drop raw market squawks, news wires, or plain UTF-8 `.txt` dumps straight into `wire.txt` (or load any local `.txt` file off disk) with zero JSON formatting errors.
