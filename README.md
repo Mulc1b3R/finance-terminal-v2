@@ -1,5 +1,5 @@
 # finance-terminal-v2
-drop in the data and go - zero cors - simple txt file reproduction - using Newsquawk 
+drop in the data and go - zero cors - simple txt file reproduction - using Newsquawk - https://www.newsquawk.com/daily
 
 
 # PSICO Finance Terminal (v2.0 — Raw `.txt` Teletype Wire)
